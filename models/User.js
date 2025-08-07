@@ -80,8 +80,9 @@ const userSchema = new mongoose.Schema({
 });
 
 // Index for better query performance
-userSchema.index({ email: 1 });
+// Remove this line: userSchema.index({ email: 1 });
 userSchema.index({ name: 1 });
+userSchema.index({ 'address.city': 1 }); // Consider adding this for the findByCity method
 
 // Pre-save middleware for additional validation
 userSchema.pre('save', function(next) {
